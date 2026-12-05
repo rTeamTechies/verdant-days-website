@@ -1,0 +1,46 @@
+@if (cart.drawerOpen()) {
+  <div class="scrim" (click)="cart.close()"></div>
+  <aside class="drawer" role="dialog" aria-label="Cart">
+    <header>
+      <h2>Your bottles</h2>
+      <button type="button" class="x" (click)="cart.close()" aria-label="Close cart">×</button>
+    </header>
+
+    @if (cart.promo(); as promo) {
+      <p class="promo">{{ promo.apartmentName }} · drop {{ promo.deliveryDate }}</p>
+    } @else {
+      <p class="hint">Website price includes parcel. Have a building code? Apply it at checkout.</p>
+    }
+
+    @if (!cart.lines().length) {
+      <p class="empty">Nothing in the bag yet. Pick a bottle below.</p>
+    } @else {
+      <ul>
+        @for (line of cart.lines(); track line.productId) {
+          <li>
+            <div>
+              <strong>{{ line.displayName }}</strong>
+              <span>{{ sizeLabel(line.size) }}</span>
+            </div>
+            <div class="qty">
+              <button type="button" (click)="cart.setQty(line.productId, line.qty - 1)">−</button>
+              <em>{{ line.qty }}</em>
+              <button type="button" (click)="cart.setQty(line.productId, line.qty + 1)">+</button>
+            </div>
+            <b>{{ cart.unitPrice(line) * line.qty | currency:'INR':'symbol':'1.0-0' }}</b>
+          </li>
+        }
+      </ul>
+      <footer>
+        @if (cart.savings() > 0) {
+          <p class="save">You save {{ cart.savings() | currency:'INR':'symbol':'1.0-0' }}</p>
+        }
+        <div class="total">
+          <span>Total</span>
+          <strong>{{ cart.subtotal() | currency:'INR':'symbol':'1.0-0' }}</strong>
+        </div>
+        <a routerLink="/checkout" class="go" (click)="cart.close()">Checkout</a>
+      </footer>
+    }
+  </aside>
+}

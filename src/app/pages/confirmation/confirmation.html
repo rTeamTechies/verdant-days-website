@@ -1,0 +1,20 @@
+<section class="wrap page">
+  @if (order) {
+    <p class="kicker">Order received</p>
+    <h1>{{ order.orderNumber }}</h1>
+    <p class="lede">{{ order.message }}</p>
+    <div class="card">
+      <p><span>Total</span><b>{{ order.totalAmount | currency:'INR':'symbol':'1.0-0' }}</b></p>
+      <p><span>When</span><b>{{ order.deliveryDate | date:'d MMM y' }}</b></p>
+      <p><span>How</span><b>{{ order.fulfillmentType === 'APARTMENT' ? 'Personal apartment drop' : 'Courier, about 2 days' }}</b></p>
+      @if (order.apartmentName) {
+        <p><span>Where</span><b>{{ order.apartmentName }}</b></p>
+      }
+    </div>
+    <p class="note">We’ll confirm on WhatsApp. Payment stays due until UPI or cash is collected.</p>
+    <a routerLink="/" class="go">Back to oils</a>
+  } @else {
+    <h1>No order to show</h1>
+    <a routerLink="/" class="go">Shop oils</a>
+  }
+</section>

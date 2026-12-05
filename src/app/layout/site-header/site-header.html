@@ -1,0 +1,24 @@
+<header class="bar">
+  <a routerLink="/shop" class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="word">
+      <strong>Verdant Days</strong>
+      <em>chekku oils</em>
+    </span>
+  </a>
+  <nav>
+    <a routerLink="/shop" fragment="shop" routerLinkActive="on">Shop</a>
+    <a routerLink="/story" routerLinkActive="on">Story</a>
+  </nav>
+  <button class="bag" type="button" (click)="cart.open()" [attr.aria-label]="'Cart, ' + cart.count() + ' items'">
+    <span class="bag-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M6 8h12l-1 12H7L6 8z" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M9 8V7a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.7"/>
+      </svg>
+    </span>
+    @if (cart.count()) {
+      <span class="count">{{ cart.count() }}</span>
+    }
+  </button>
+</header>

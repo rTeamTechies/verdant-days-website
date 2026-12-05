@@ -1,0 +1,21 @@
+:host { display: block; }
+.page { padding: 48px 0 80px; max-width: 640px; }
+.kicker { text-transform: uppercase; letter-spacing: 0.16em; color: var(--leaf); font-size: 0.75rem; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 10px 0; }
+.lede, .note { color: var(--muted); line-height: 1.5; margin: 12px 0 24px; }
+.card {
+  background: color-mix(in srgb, white 70%, var(--paper));
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.card p { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.go {
+  display: inline-block;
+  margin-top: 20px;
+  background: var(--leaf);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+}

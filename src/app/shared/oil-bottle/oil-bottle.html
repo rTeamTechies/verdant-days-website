@@ -1,0 +1,21 @@
+<svg class="bottle" [class]="oilType.toLowerCase()" viewBox="0 0 160 220" aria-hidden="true">
+  <defs>
+    <linearGradient [attr.id]="'oil-' + oilType" x1="0" y1="0" x2="0" y2="1">
+      @if (oilType === 'GROUNDNUT') {
+        <stop offset="0%" stop-color="#f3d27a"/>
+        <stop offset="100%" stop-color="#c4842a"/>
+      } @else if (oilType === 'SESAME') {
+        <stop offset="0%" stop-color="#e08a4a"/>
+        <stop offset="100%" stop-color="#8a2f12"/>
+      } @else {
+        <stop offset="0%" stop-color="#fff7e8"/>
+        <stop offset="100%" stop-color="#e6d3a8"/>
+      }
+    </linearGradient>
+  </defs>
+  <path d="M64 18h32v18c10 4 16 12 16 22v8H48v-8c0-10 6-18 16-22z" fill="#1d3b24"/>
+  <rect x="70" y="8" width="20" height="14" rx="4" fill="#c9a45c"/>
+  <path d="M48 64h64c8 18 14 40 14 70 0 36-16 62-46 62s-46-26-46-62c0-30 6-52 14-70z" [attr.fill]="'url(#oil-' + oilType + ')'"/>
+  <path d="M58 78c8-6 44-8 52 4 6 10-8 14-18 12-18-4-42 2-34-16z" fill="rgba(255,255,255,0.28)"/>
+  <ellipse cx="80" cy="132" rx="18" ry="28" fill="rgba(255,255,255,0.08)"/>
+</svg>

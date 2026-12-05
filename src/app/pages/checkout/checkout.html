@@ -1,0 +1,85 @@
+<section class="wrap page">
+  <a routerLink="/" class="back">← Keep shopping</a>
+  <h1>Checkout</h1>
+
+  @if (!cart.lines().length) {
+    <p class="empty">Your bag is empty. <a routerLink="/" fragment="shop">Pick an oil</a>.</p>
+  } @else {
+    <div class="grid">
+      <form (ngSubmit)="placeOrder()">
+        <label>Name
+          <input [(ngModel)]="name" name="name" required autocomplete="name">
+        </label>
+        <label>Phone
+          <input [(ngModel)]="phone" name="phone" required inputmode="numeric" autocomplete="tel">
+        </label>
+        <label>Email <span>(optional)</span>
+          <input [(ngModel)]="email" name="email" type="email" autocomplete="email">
+        </label>
+
+        <div class="code-box">
+          <p class="label">Live in a partner apartment?</p>
+          <div class="row">
+            <input [(ngModel)]="promoCode" name="promo" placeholder="Building code" style="text-transform:uppercase">
+            <button type="button" class="ghost" (click)="applyCode()" [disabled]="promoBusy()">Apply</button>
+          </div>
+          @if (promoError()) { <p class="err">{{ promoError() }}</p> }
+          @if (cart.promo(); as promo) {
+            <div class="ok">
+              <p><strong>{{ promo.apartmentName }}</strong> — personal drop on {{ promo.deliveryDate }}</p>
+              <button type="button" class="link" (click)="clearCode()">Remove code</button>
+            </div>
+          }
+        </div>
+
+        @if (cart.promo()) {
+          <label>Flat / door number
+            <input [(ngModel)]="flatNumber" name="flat" required>
+          </label>
+        } @else {
+          <label>Address
+            <textarea [(ngModel)]="address" name="address" rows="3" required></textarea>
+          </label>
+          <div class="row">
+            <label>City
+              <input [(ngModel)]="city" name="city">
+            </label>
+            <label>Pincode
+              <input [(ngModel)]="pincode" name="pincode" inputmode="numeric">
+            </label>
+          </div>
+          <p class="note">Courier in about 2 days. Parcel is included in the listed price.</p>
+        }
+
+        <label>Pay by
+          <select [(ngModel)]="paymentType" name="pay">
+            <option value="UPI">UPI on delivery / after confirm</option>
+            <option value="CASH">Cash on delivery</option>
+          </select>
+        </label>
+        <label>Note <span>(optional)</span>
+          <input [(ngModel)]="notes" name="notes">
+        </label>
+
+        @if (submitError()) { <p class="err">{{ submitError() }}</p> }
+        <button class="place" type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Placing…' : 'Place order · ' + (cart.subtotal() | currency:'INR':'symbol':'1.0-0') }}
+        </button>
+      </form>
+
+      <aside>
+        <h2>Bag</h2>
+        @for (line of cart.lines(); track line.productId) {
+          <p>
+            <span>{{ line.displayName }} × {{ line.qty }}</span>
+            <b>{{ cart.unitPrice(line) * line.qty | currency:'INR':'symbol':'1.0-0' }}</b>
+          </p>
+        }
+        @if (cart.savings() > 0) {
+          <p class="save">Apartment saving {{ cart.savings() | currency:'INR':'symbol':'1.0-0' }}</p>
+        }
+        <p class="sum"><span>Total</span><b>{{ cart.subtotal() | currency:'INR':'symbol':'1.0-0' }}</b></p>
+      </aside>
+    </div>
+  }
+</section>

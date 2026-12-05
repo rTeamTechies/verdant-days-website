@@ -1,0 +1,75 @@
+<section class="hero wrap">
+  <p class="kicker">Pressed in a chekku. Bottled the same week.</p>
+  <h1>Three oils. Two sizes. Fresh from the mill.</h1>
+  <p class="lede">
+    Groundnut, sesame, coconut — 500 ml or 1 L. Website orders travel by courier in about two days.
+    If we already visit your apartment, your building code keeps the drop price.
+  </p>
+  <div class="cta">
+    <a class="primary" href="#shop">Taste this batch</a>
+    <a class="ghost" routerLink="/story">How we press</a>
+  </div>
+</section>
+
+<section class="shop wrap" id="shop">
+  <header class="sec">
+    <h2>The bottles</h2>
+    <p>Tap a size. Add what you cook with. That’s the whole shop.</p>
+  </header>
+
+  @if (!grouped().length) {
+    <p class="loading">Warming the mill…</p>
+  }
+
+  <div class="grid">
+    @for (group of grouped(); track group.oilType) {
+      <article class="card" [attr.data-oil]="group.oilType">
+        <app-oil-bottle [oilType]="group.oilType" />
+        <p class="tamil">{{ copy[group.oilType].tamil }}</p>
+        <h3>{{ copy[group.oilType].name }}</h3>
+        <p class="line">{{ copy[group.oilType].line }}</p>
+        <div class="sizes" role="tablist">
+          @for (v of group.variants; track v.id) {
+            <button
+              type="button"
+              [class.on]="selected()[group.oilType] === v.size"
+              (click)="pick(group.oilType, v.size)">
+              {{ sizeLabel(v.size) }}
+            </button>
+          }
+        </div>
+        @if (current(group.oilType); as product) {
+          <div class="buy">
+            <div class="price">
+              @if (cart.promo() && price(product) < product.mrp) {
+                <s>{{ product.mrp | currency:'INR':'symbol':'1.0-0' }}</s>
+              }
+              <b>{{ price(product) | currency:'INR':'symbol':'1.0-0' }}</b>
+            </div>
+            <button type="button" class="add" (click)="add(group.oilType)">Add</button>
+          </div>
+        }
+      </article>
+    }
+  </div>
+</section>
+
+<section class="paths wrap">
+  <article>
+    <p class="num">01</p>
+    <h3>New here</h3>
+    <p>Pay the listed MRP. We pack and courier in about two days. Parcel is already in that price.</p>
+  </article>
+  <article>
+    <p class="num">02</p>
+    <h3>Apartment family</h3>
+    <p>Enter your building code at checkout. Price drops to the regular rate. I bring it on the next scheduled visit.</p>
+  </article>
+</section>
+
+@if (cart.count()) {
+  <div class="sticky">
+    <span>{{ cart.count() }} in bag · {{ cart.subtotal() | currency:'INR':'symbol':'1.0-0' }}</span>
+    <button type="button" (click)="cart.open()">View bag</button>
+  </div>
+}

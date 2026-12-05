@@ -1,0 +1,105 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: color-mix(in srgb, var(--paper) 86%, white);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 70%, #f3ead8 0 18%, transparent 19%),
+    radial-gradient(circle at 50% 40%, #c9a45c 0 42%, #1d3b24 43%);
+  flex-shrink: 0;
+}
+
+.word {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.word strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.word em {
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+nav {
+  margin-left: auto;
+  display: flex;
+  gap: 18px;
+  font-size: 0.92rem;
+}
+
+nav a {
+  color: var(--muted);
+}
+
+nav a.on,
+nav a:hover {
+  color: var(--ink);
+}
+
+.bag {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: 14px;
+  background: white;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.bag-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--leaf);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 640px) {
+  nav { display: none; }
+}
